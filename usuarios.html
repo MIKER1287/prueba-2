@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta de Usuarios</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container wide-container">
+        <div class="nav-link">
+            <a href="{{ url_for('index') }}" class="btn-secondary">← Volver al Registro</a>
+        </div>
+        
+        <h2>Usuarios Registrados</h2>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre Completo</th>
+                    <th>Usuario</th>
+                    <th>Cargo</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in usuarios %}
+                <tr>
+                    <td>{{ row['id'] }}</td>
+                    <td>{{ row['nombre'] }}</td>
+                    <td>{{ row['usuario'] }}</td>
+                    <td>{{ row['cargo'] }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" style="text-align: center;">No hay usuarios registrados todavía.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
